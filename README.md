@@ -39,6 +39,8 @@ Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Z
 
 The folder `F` holds the checks for the graph F of order 9 in Proposition `prop:F`. It has its own README.
 
+The folder `census` holds the programs and data for Section `sec:census`, on the 580 connected graphs of order at most 10 with M < Zh. It has its own README.
+
 ## Programs from enhanced-zf
 
 The folder `enhanced-zf` holds copies of the Schur forcing programs in [hunnellm/enhanced-zf](https://github.com/hunnellm/enhanced-zf). They are unchanged, except that `zhat_schur.py` is the Schur forcing part of `zhat_sage.py` cut out without edits (input handling, Z, Zhat and `ZhatS`).
@@ -81,8 +83,9 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 | Zh_S^(k)(K_{3,3,3}) = 6 for k >= 2 (`prop:k333`) | `python3 deep.py 'HFzf~z{' 2` | `HFzf~z{ depth 2 value 6` |
 | Zh_oc(K_{3,3,3}) = 6 (`sec:oddcycles`) | `echo 'HFzf~z{' \| OC=1 enhanced-zf/hyb 0 nocut` | `HFzf~z{ 9 7 6 0 0` |
 | the proof of `prop:F`, and no complex matrix with graph F has rank 4 by `cor:tritest`(a) | `cd F; python3 check_F.py SINGULAR` | 17 lines that start with `ok`, then the running time |
+| `thm:realcomplexsmall`, `thm:threeclasses` and the counts after them (`sec:census`) | `cd census; python3 check.py` | 12 lines that start with `ok` |
 
-The paper proves all of these statements by hand (for E_1 it uses a cited result that Zh < Z), so the programs are a second check. The one computation that the paper quotes is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4.
+Outside of Section `sec:census`, the paper proves all of these statements by hand (for E_1 it uses a cited result that Zh < Z), so the programs are a second check. The one computation that it quotes there is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation.
 
 The C programs give some of these values too. `echo HCQebjK | OC=1 enhanced-zf/hyb 0 nocut` prints `HCQebjK 9 4 4 0 0` (Zh and Zh_oc of G_0 are both 4), and `echo HEhbtjk | ./sch 1 nocut` prints `HEhbtjk 9 5 5 0 0` (Zh and Zh_S of F are both 5).
 
