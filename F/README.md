@@ -16,4 +16,4 @@ The programs below are the earlier checks. They reach the same conclusions one l
 
 `h9verify.py` rebuilds the rows from those files, checks by brute force that the least forcing set has size 5, and checks that every status is admissible (a sample of 250 minors per file is recomputed with sympy).
 
-`zs.c` is a separate program for depth 1. Compile it with `gcc -O2 -o zs zs.c`. Then `./zs b n u1 w1 u2 w2 ...` (the graph of order n with edges u1w1, u2w2, ...) says whether some Schur configuration needs more than b vertices. It gave Zh_S(G_0) = 3 and Zh_S(HCQebjK) = 3.
+`zs.c` is a separate program for depth 1. Compile it with `gcc -O2 -o zs zs.c`. Then `./zs b n u1 w1 u2 w2 ...` (the graph of order n with edges u1w1, u2w2, ...) says whether some Schur configuration needs more than b vertices. It gave Zh_S = 3 for G_0 (`HCQebjK`) and for the graph of order 10 that earlier versions of the paper called G_0 (`ICpelwG?G`).
