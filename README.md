@@ -73,6 +73,7 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 | Zh_S(K_{3,3,3}) = 7 (`prop:k333`) | `echo 'HFzf~z{' \| ./zh` | `HFzf~z{ 7` |
 | Zh_S^(k)(K_{3,3,3}) = 6 for k >= 2 (`prop:k333`) | `python3 deep.py 'HFzf~z{' 2` | `HFzf~z{ depth 2 value 6` |
 | Zh_oc(K_{3,3,3}) = 6 (`sec:oddcycles`) | `echo 'HFzf~z{' \| OC=1 enhanced-zf/hyb 0 nocut` | `HFzf~z{ 9 7 6 0 0` |
+| the proof of `prop:F`, and no complex matrix with graph F has rank 4 by `cor:tritest`(a) | `cd F; python3 check_F.py SINGULAR` | every line starts with `ok` |
 | Z = 5 for 65 loop configurations of F, and no complex matrix with graph F has rank 4 (`prop:F`) | `cd F; python3 h9gb.py SINGULAR 60` | `loop sets with Z = 5: 65`, then `... (Groebner basis is 1): 65` |
 | Zh(F) = 5 (`prop:F`) | `echo HEhbtjk \| ./sch 1 nocut` | `HEhbtjk 9 5 5 0 0` |
 | an admissible depth-8 configuration of F has value 5 (`prop:F`) | `cd F; python3 h9sat.py 8; python3 h9verify.py` | three `h9cfg_8_*.json` files, each with `value 5` and `all statuses admissible: True` |
