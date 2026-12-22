@@ -1,4 +1,4 @@
-"""The exhaustive searches in schur.tex, in the labels v_1, ..., v_n of the paper (vertex i - 1 of the graph6 string is v_i).
+"""Exhaustive searches that confirm the statements about G_0 and E_1 in schur.tex, in the labels v_1, ..., v_n of the paper (vertex i - 1 of the graph6 string is v_i).
 
     python3 check_searches.py       Python standard library only, runs in about a second
 
@@ -81,6 +81,23 @@ def nullity_mod(M, p):
     return len(M[0]) - r
 
 
+def stuck_sets(G):
+    """The proof in prop:G0 that no 3 vertices color G_0, for each of the 32 loop sets that contain 3, 4, 5, 7."""
+    V = set(G)
+    f = {1: 1, 2: 8, 8: 2, 3: 5, 5: 3, 4: 7, 7: 4, 6: 9, 9: 6}
+    check("prop:G0", "(2 8)(3 5)(4 7)(6 9) is an automorphism of G_0", all({f[w] for w in G[v]} == G[f[v]] for v in V))
+    sets = [{1, 3, 6, 8, 9}, {2, 3, 4, 6, 8}, {3, 5, 6, 8}, {3, 6, 7, 8}, {1, 2, 4, 7, 8}]
+    images = [{f[v] for v in S} for S in sets]
+    stuck = covered = True
+    for more in loop_sets({v: None for v in (1, 2, 6, 8, 9)}):
+        L = {3, 4, 5, 7} | more
+        family = sets + images + ([] if 1 in L else [{4, 6, 7, 9}])
+        stuck = stuck and all(color(G, L, S) == S for S in family)
+        covered = covered and all(any(set(B) <= S for S in family) or color(G, L, B) == set(B) for B in itertools.combinations(V, 3))
+    check("prop:G0", "the sets in the proof and their images are stuck", stuck)
+    check("prop:G0", "each set of 3 vertices is contained in one of them or is stuck itself", covered)
+
+
 def g0():
     G = graph("HCQebjK")
     check("fig:G0", "G_0 has order 9 and 15 edges, N(3) = {6, 8}, and 6 and 8 are adjacent",
@@ -88,6 +105,7 @@ def g0():
     check("prop:G0", "{1, 2, 3, 5} is a zero forcing set and Z(G_0) = 4",
           len(color(G, set(), {1, 2, 3, 5}, "standard")) == 9 and number(G, rule="standard") == 4)
     check("prop:G0", "the loop configuration with loops at 3, 4, 5, 7 has zero forcing number 4", number(G, {3, 4, 5, 7}) == 4)
+    stuck_sets(G)
     check("prop:G0", "Zh(G_0) = 4, over all 512 loop sets", max(number(G, L) for L in loop_sets(G)) == 4)
 
     with68 = {v: G[v] - {3} for v in G if v != 3}

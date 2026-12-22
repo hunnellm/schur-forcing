@@ -33,7 +33,7 @@ Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Z
 
     python3 generic.py HEhbtjk 4
 
-`check_searches.py` runs the searches over loop sets and over sets of blue vertices that the paper uses for G_0 and E_1. It uses the labels v_1, ..., v_n of the paper and only the Python standard library, and it shares no code with the other programs. The run takes about a second.
+`check_searches.py` confirms the zero forcing numbers of G_0 and E_1 in the paper by exhaustive search, and it checks the steps of the proof that no three vertices color G_0. It uses the labels v_1, ..., v_n of the paper and only the Python standard library, and it shares no code with the other programs. The run takes about a second.
 
     python3 check_searches.py
 
@@ -72,8 +72,8 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 
 | Statement in schur.tex | Command | Output |
 |---|---|---|
-| Z(G_0) = Zh(G_0) = 4, and the loop configuration with loops at 3, 4, 5, 7 has zero forcing number 4 (`prop:G0`) | `python3 check_searches.py` | 12 lines that start with `ok` |
-| the 15 and 21 forcing sets of size 3 for A / a_33 (`ex:G0`) | the same run | |
+| Z(G_0) = Zh(G_0) = 4, and the loop configuration with loops at 3, 4, 5, 7 has zero forcing number 4 (`prop:G0`) | `python3 check_searches.py` | 15 lines that start with `ok` |
+| the sets {1, 2, 4} and {1, 4, 6} for A / a_33 (`ex:G0`) | the same run | |
 | the loop configuration of G_0 with every vertex looped has zero forcing number 4, and Zh_oc(G_0) = 4 (`sec:oddcycles`) | the same run | |
 | Z(E_1) = 3 and Zh(E_1) = 2 (`ex:E1`) | the same run | |
 | Zh_S(G_0) = 3 (`prop:G0`, `sec:oddcycles`) | `echo HCQebjK \| ./zh` | `HCQebjK 3` |
@@ -82,11 +82,11 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 | Zh_oc(K_{3,3,3}) = 6 (`sec:oddcycles`) | `echo 'HFzf~z{' \| OC=1 enhanced-zf/hyb 0 nocut` | `HFzf~z{ 9 7 6 0 0` |
 | the proof of `prop:F`, and no complex matrix with graph F has rank 4 by `cor:tritest`(a) | `cd F; python3 check_F.py SINGULAR` | 17 lines that start with `ok`, then the running time |
 
-The paper proves the statements about K_{3,3,3} and F, and the value Zh_S(G_0) = 3, by hand. For these the programs are a second check. The searches in `check_searches.py` are quoted in the paper without a proof.
+The paper proves all of these statements by hand (for E_1 it uses a cited result that Zh < Z), so the programs are a second check. The one computation that the paper quotes is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4.
 
 The C programs give some of these values too. `echo HCQebjK | OC=1 enhanced-zf/hyb 0 nocut` prints `HCQebjK 9 4 4 0 0` (Zh and Zh_oc of G_0 are both 4), and `echo HEhbtjk | ./sch 1 nocut` prints `HEhbtjk 9 5 5 0 0` (Zh and Zh_S of F are both 5).
 
-Earlier versions of the paper used more computation for F, namely the 65 loop configurations with zero forcing number 5 and an admissible depth-8 configuration found with a SAT solver. Those programs are still in `F`, but the paper no longer refers to them. Earlier versions also used a graph of order 10 as G_0, with graph6 string `ICpelwG?G`. The graph G_0 of the paper is now `HCQebjK`.
+Earlier versions of the paper used exhaustive searches for G_0 and E_1, and more computation for F, namely the 65 loop configurations with zero forcing number 5 and an admissible depth-8 configuration found with a SAT solver. The programs for F are still in the folder `F`, but the paper no longer refers to them. Earlier versions also used a graph of order 10 as G_0, with graph6 string `ICpelwG?G`. The graph G_0 of the paper is now `HCQebjK`.
 
 ## Values to test against
 
