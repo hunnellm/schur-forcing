@@ -1,0 +1,24 @@
+# Checks for the graph Q in schur.tex
+
+Q is the graph `JCOf?wytVw?` of order 11 in Section `sec:beyond` of `schur.tex`. It has M = Zh_S = 5 and Zh = Z = 6, and none of the other bounds listed in `thm:Q` gives M <= 5. In the paper v_i is vertex i - 1 of the graph6 string.
+
+`check_Q.py` checks `lem:Qloops`, `prop:Q` and `thm:Q`. It uses the labels v_1, ..., v_11 of the paper and only the Python standard library, and it shares no code with the other programs in this repository. It prints 15 lines that start with `ok` and takes about 15 seconds.
+
+    python3 check_Q.py
+
+For `prop:Q` it goes through all 2,048 loop sets. For the four loop sets that need 6 vertices with the loop rule, it goes through all statuses at the pivot v_9. For `thm:Q`(a) to (c) it uses the loop set in which every vertex is looped.
+
+- (a) is the loop rule together with the rule that colors a white component C when det A[C] is a monomial.
+- (b) is the inertia game Z_q of Butler, Grout and Hall with q = 2 and the loop rule.
+- (c) is one elimination, or two in a row, of a looped vertex or of an edge with an unlooped end. An entry of the reduced matrix whose minor has more than one monomial is taken both as zero and as nonzero, and then the rules in (a) are used.
+
+`neighbors.jsonl` is for (d). For each of the 66 graphs H of the form Q - v, Q - e or Q + e, it has the graph6 string `g` and an integer matrix V and signs D such that V^T D V has graph H and nullity at least 5. The rows of `V` in the file are the columns of the matrix V in the paper. For Q - v the remaining vertices keep their order. The matrices were found with `census/matrices.py`, and `check_Q.py` checks them exactly.
+
+`census/methods.c` is a second program for (a) to (c). It was written separately from `check_Q.py`, and it gives the same answers.
+
+    cd ../census
+    gcc -O3 -o methods methods.c
+    echo 'JCOf?wytVw? 5' | ./methods 1
+    echo 'JCOf?wytVw? 5' | ./methods 2
+
+The first run prints `JCOf?wytVw? 5 1 0,1,2,3,4,5,6,7,8,9,10`, so one elimination settles every loop set except the one in which every vertex is looped. The second prints `JCOf?wytVw? 5 >=1 0,1,2,3,4,5,6,7,8,9,10`, so (a), (b) and (c) together do not settle that loop set.

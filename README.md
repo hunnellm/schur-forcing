@@ -39,6 +39,8 @@ Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Z
 
 The folder `F` holds the checks for the graph F of order 9 in Proposition `prop:F`. It has its own README.
 
+The folder `Q` holds the check for the graph Q of order 11 in Section `sec:beyond`, with matrices for the 66 graphs in `thm:Q`(d). It has its own README.
+
 The folder `census` holds the programs and data for Section `sec:census`, on the 580 connected graphs of order at most 10 with M < Zh. It has its own README.
 
 ## Programs from enhanced-zf
@@ -64,7 +66,7 @@ The include path is where Ubuntu puts `nauty.h`. `hybf.c` gives a warning that `
 
 At depth 1 every program here follows the definition of a Schur configuration in the paper. At depth k >= 2, `sch.c`, `schf.c`, `hyb.c`, `hybf.c` and `zhat_schur.py` differ from the definition of a depth-k configuration in two ways.
 
-First, they pivot only on connected sets of looped vertices, unless `ANYU=1` is set. The paper allows any connected set of at most k vertices. For example, an edge with an unlooped end is always a pivot set with ν = 1, and the proof of `prop:k333` pivots on such an edge.
+First, they pivot only on connected sets of looped vertices, unless `ANYU=1` is set. The paper allows any connected set of at most k vertices. For example, an edge with an unlooped end is always a pivot set with ν = 1, and the proof of `prop:ocdeep` pivots on such an edge when the cycle is a triangle.
 
 Second, they decide only the small cases of admissibility: a single vertex (its loop), a pair with an unlooped vertex (ν = 1), and π({y}; z, t) when zt is not an edge. Every other minor gets a free status, even when it is the zero polynomial or a single monomial.
 
@@ -74,18 +76,21 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 
 | Statement in schur.tex | Command | Output |
 |---|---|---|
-| Z(G_0) = Zh(G_0) = 4, and the loop configuration with loops at 3, 4, 5, 7 has zero forcing number 4 (`prop:G0`) | `python3 check_searches.py` | 15 lines that start with `ok` |
-| the sets {1, 2, 4} and {1, 4, 6} for A / a_33 (`ex:G0`) | the same run | |
+| Z(G_0) = Zh(G_0) = 4, and the loop configuration with loops at v_3, v_4, v_5, v_7 has zero forcing number 4 (`prop:G0`) | `python3 check_searches.py` | 15 lines that start with `ok` |
+| the sets {v_1, v_2, v_4} and {v_1, v_4, v_6} for A / a_33 (`ex:G0`) | the same run | |
 | the loop configuration of G_0 with every vertex looped has zero forcing number 4, and Zh_oc(G_0) = 4 (`sec:oddcycles`) | the same run | |
 | Z(E_1) = 3 and Zh(E_1) = 2 (`ex:E1`) | the same run | |
 | Zh_S(G_0) = 3 (`prop:G0`, `sec:oddcycles`) | `echo HCQebjK \| ./zh` | `HCQebjK 3` |
-| Zh_S(K_{3,3,3}) = 7 (`prop:k333`) | `echo 'HFzf~z{' \| ./zh` | `HFzf~z{ 7` |
-| Zh_S^(k)(K_{3,3,3}) = 6 for k >= 2 (`prop:k333`) | `python3 deep.py 'HFzf~z{' 2` | `HFzf~z{ depth 2 value 6` |
+| Zh_S(K_{3,3,3}) >= 7 (`prop:strict` with m = 1) | `echo 'HFzf~z{' \| ./zh` | `HFzf~z{ 7` |
+| Zh_S^(2)(K_{3,3,3}) = 6 (`prop:strict` with m = 1) | `python3 deep.py 'HFzf~z{' 2` | `HFzf~z{ depth 2 value 6` |
 | Zh_oc(K_{3,3,3}) = 6 (`sec:oddcycles`) | `echo 'HFzf~z{' \| OC=1 enhanced-zf/hyb 0 nocut` | `HFzf~z{ 9 7 6 0 0` |
 | the proof of `prop:F`, and no complex matrix with graph F has rank 4 by `cor:tritest`(a) | `cd F; python3 check_F.py SINGULAR` | 17 lines that start with `ok`, then the running time |
+| `lem:Qloops`, `prop:Q` and `thm:Q` | `cd Q; python3 check_Q.py` | 15 lines that start with `ok` |
+| Zh_S(Q) = 5 (`prop:Q`) | `echo 'JCOf?wytVw?' \| ./zh` | `JCOf?wytVw? 5` |
 | `thm:realcomplexsmall`, `thm:threeclasses` and the counts after them (`sec:census`) | `cd census; python3 check.py` | 12 lines that start with `ok` |
+| the comparison with `thm:Q`(a) to (c) at the end of `sec:census` | `cd census; python3 compare.py` | 5 lines that start with `ok` |
 
-Outside of Section `sec:census`, the paper proves all of these statements by hand (for E_1 it uses a cited result that Zh < Z), so the programs are a second check. The one computation that it quotes there is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation.
+Except for `prop:Q`, `thm:Q` and Section `sec:census`, the paper proves all of these statements by hand (for E_1 it uses a cited result that Zh < Z), so the programs are a second check. The one computation that it quotes there is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation, and so do parts of the proofs of `prop:Q` and `thm:Q`.
 
 The C programs give some of these values too. `echo HCQebjK | OC=1 enhanced-zf/hyb 0 nocut` prints `HCQebjK 9 4 4 0 0` (Zh and Zh_oc of G_0 are both 4), and `echo HEhbtjk | ./sch 1 nocut` prints `HEhbtjk 9 5 5 0 0` (Zh and Zh_S of F are both 5).
 
@@ -98,6 +103,7 @@ Earlier versions of the paper used exhaustive searches for G_0 and E_1, and more
 | K_{3,3,3} | `HFzf~z{` | 7 | 7 | 6 |
 | F | `HEhbtjk` | 5 | 5 | 5 |
 | G_0 | `HCQebjK` | 4 | 3 | |
+| Q | `JCOf?wytVw?` | 6 | 5 | |
 | E_1 | `G}iA@?` | 2 | 2 | |
 | older G_0, of order 10 | `ICpelwG?G` | 4 | 3 | |
 

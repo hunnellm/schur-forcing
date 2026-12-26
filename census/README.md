@@ -6,6 +6,12 @@ Programs and data for Section `sec:census` of `schur.tex`. Among the connected g
 
     python3 check.py
 
+`compare.py` checks the comparison with the methods in `thm:Q`(a) to (c) at the end of the section. A single elimination for each loop set gives M for the 498 graphs in classes (a) and (b), and none of the methods gives M for the 82 graphs in class (c). It compiles `methods.c`, prints 5 lines that start with `ok` and takes about 15 seconds.
+
+    python3 compare.py
+
+`methods.c` can also be used by itself. It reads lines with a graph6 string and a number d, and it says how many loop sets are left for which the methods do not show that the nullity is at most d. The comment at the top of the file explains the two modes and the output.
+
 ## Data
 
 - `graphs.txt`: graph6 string, Z, Zh, M and the method that settled M in the census.
