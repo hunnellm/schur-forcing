@@ -3,6 +3,7 @@
    gcc -O2 -o methods methods.c
    ./methods 1 < LIST      the loop rule, or one elimination followed by the loop rule (Corollary cor:sieve)
    ./methods 2 < LIST      the methods (a), (b) and (c): monomial components, the inertia game, and up to two eliminations
+   ./methods 2 0,1,4 < LIST      the same, only for the loop set in which 0, 1 and 4 are looped
 
    Each line of LIST is a graph6 string and a number d. A loop set L is settled if one of the methods shows that every symmetric
    matrix with this graph and loop set has nullity at most d. The output is the graph6 string, d, the number of loop sets that
@@ -14,7 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-#define MAXN 12
+#define MAXN 17
 typedef uint32_t set;
 typedef struct { int n; set a[MAXN], u[MAXN]; } loopgraph;      /* a: nonzero entries, u: undecided entries (double edges) */
 
@@ -23,10 +24,10 @@ static set *seed[MAXN + 1];                                     /* seed[m]: all 
 static int size(set x) { return __builtin_popcount(x); }
 static int low(set x) { return __builtin_ctz(x); }
 
-static void make_seeds(void) {
+static void make_seeds(int n) {
     for (int m = 0; m <= MAXN; m++) {
         free(seed[m]); seed[m] = NULL; nseed[m] = 0;
-        if (m <= d) continue;
+        if (m <= d || m > n) continue;
         for (int pass = 0; pass < 2; pass++) {
             nseed[m] = 0;
             for (set B = 0; B < (1u << m); B++) if (size(B) == d) { if (pass) seed[m][nseed[m]] = B; nseed[m]++; }
@@ -184,16 +185,19 @@ static int settled(const loopgraph *H) {
 int main(int argc, char **argv) {
     char g[256];
     mode = argc > 1 ? atoi(argv[1]) : 0;
-    if (mode != 1 && mode != 2) { fprintf(stderr, "usage: methods 1|2 < LIST\n"); return 2; }
+    if (mode != 1 && mode != 2) { fprintf(stderr, "usage: methods 1|2 [LOOPS] < LIST\n"); return 2; }
+    set only = 0;                                               /* the one loop set to look at, if it is given */
+    if (argc > 2) for (char *p = strtok(argv[2], ","); p; p = strtok(NULL, ",")) only |= 1u << atoi(p);
     while (scanf("%255s %d", g, &d) == 2) {
         loopgraph G; int open = 0, k = 0; set example = 0;
         memset(&G, 0, sizeof G); G.n = g[0] - 63;
         if (G.n < 1 || G.n > MAXN) { fprintf(stderr, "%s: order not supported\n", g); return 2; }
         for (int j = 1; j < G.n; j++) for (int i = 0; i < j; i++, k++)
             if ((g[1 + k / 6] - 63) >> (5 - k % 6) & 1) { G.a[i] |= 1u << j; G.a[j] |= 1u << i; }
-        make_seeds();
+        make_seeds(G.n);
         for (set L = 0; L < 1u << G.n && !(mode == 2 && open); L++) {
             set M = (1u << G.n) - 1 - L; loopgraph H = G;       /* start with every vertex looped */
+            if (argc > 2 && M != only) continue;
             for (int v = 0; v < G.n; v++) if (M >> v & 1) H.a[v] |= 1u << v;
             if (!settled(&H)) { if (!open) example = M; open++; }
         }

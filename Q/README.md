@@ -1,4 +1,4 @@
-# Checks for the graph Q in schur.tex
+# Checks for the graphs Q and Q' in schur.tex
 
 Q is the graph `JCOf?wytVw?` of order 11 in Section `sec:beyond` of `schur.tex`. It has M = Zh_S = 5 and Zh = Z = 6, and none of the other bounds listed in `thm:Q` gives M <= 5. In the paper v_i is vertex i - 1 of the graph6 string.
 
@@ -37,3 +37,16 @@ The first run prints `JCOf?wytVw? 5 1 0,1,2,3,4,5,6,7,8,9,10`, so one eliminatio
     echo 'JCOf?wytVw?' > /tmp/Q.txt
     python3 groebner.py SINGULAR /tmp/Q.txt /tmp/Q.jsonl
     cat /tmp/Q.jsonl
+
+## The graph Q'
+
+Q' is the graph `PCOf?wytVw?I?S@D_aoIN@Pw` of order 17 in `prop:Qprime`. It is built from Q and K_{3,3,3} by identifying the triangle v_6 v_8 v_10 of Q with a triangle of K_{3,3,3}. In the paper v_i is vertex i - 1 of the graph6 string.
+
+`check_Qprime.py` checks `prop:Qprime`. It prints 9 lines that start with `ok`. The first eight take about 15 seconds, and the last one takes about five minutes.
+
+    python3 check_Qprime.py
+
+- The matrices for M(Q') >= 8, for the matroid bound, and for the 17 graphs Q' - v are checked with exact arithmetic. The matrices for Q - v are the ones in `neighbors.jsonl`.
+- The values Z(Q') = Zh(Q') = 10 are checked by brute force.
+- Zh_S^(2)(Q') = 8 comes from `../deep.py`, which needs `networkx` and `python-sat`.
+- For the methods in `thm:Q`(a) to (c) it runs `../census/methods.c` on the loop set {v_1, ..., v_11}, with q = 4 in (b).

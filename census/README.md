@@ -10,7 +10,7 @@ Programs and data for Section `sec:census` of `schur.tex`. Among the connected g
 
     python3 compare.py
 
-`methods.c` can also be used by itself. It reads lines with a graph6 string and a number d, and it says how many loop sets are left for which the methods do not show that the nullity is at most d. The comment at the top of the file explains the two modes and the output.
+`methods.c` can also be used by itself. It reads lines with a graph6 string and a number d, and it says how many loop sets are left for which the methods do not show that the nullity is at most d. The comment at the top of the file explains the two modes and the output. With a list of looped vertices as a second argument it looks only at that loop set. It works up to order 17, and `Q/check_Qprime.py` uses it for the graph Q'.
 
 ## Data
 
