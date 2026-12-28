@@ -65,40 +65,14 @@ def loop_sets(N):
     return (set(L) for m in range(len(N) + 1) for L in itertools.combinations(N, m))
 
 
-def three_vertices(G):
-    """The proof in prop:G0 that no 3 vertices color G_0, for each of the 32 loop sets that contain 3, 4, 5, 7."""
-    V = set(G)
-    f = {1: 1, 2: 8, 8: 2, 3: 5, 5: 3, 4: 7, 7: 4, 6: 9, 9: 6}
-    Z = {1, 3, 4, 6, 8}
-    check("prop:G0", "(2 8)(3 5)(4 7)(6 9) is an automorphism of G_0, and it maps some vertex of {1, 3, 4, 6, 8} to each vertex",
-          all({f[w] for w in G[v]} == G[f[v]] for v in V) and Z | {f[z] for z in Z} == V)
-    sets = [{1, 3, 6, 8, 9}, {2, 3, 4, 6, 8}, {3, 5, 6, 8}, {3, 6, 7, 8}, {1, 2, 4, 7, 8}]
-    four = {1: {4, 6, 7, 9}, 4: {1, 4, 7, 8}, 6: {1, 3, 8, 9}, 8: {2, 3, 4, 6}}
-    closed = covered = True
-    for more in loop_sets({v: None for v in (1, 2, 6, 8, 9)}):
-        L = {3, 4, 5, 7} | more
-        N = {v: G[v] | ({v} if v in L else set()) for v in V}
-        family = sets + ([] if 1 in L else [{4, 6, 7, 9}])
-        closed = closed and all(color(G, L, S) == S for S in family)
-        for B in map(set, itertools.combinations(V, 3)):
-            for z in Z:
-                if len(N[z] - B) == 1:                       # z can force when B is blue
-                    if z == 3:
-                        covered = covered and len(B & {3, 6, 8}) == 2 and any(B <= S for S in sets[:4])
-                    else:
-                        covered = covered and B < N[z] == four[z] and any(N[z] <= S for S in family)
-    check("prop:G0", "the loop rule colors no new vertex from the sets in the proof", closed)
-    check("prop:G0", "if a vertex of {1, 3, 4, 6, 8} can force from 3 vertices, then these are in one of the sets, as in the proof", covered)
-
-
 def g0():
     G = graph("HCQebjK")
     check("fig:G0", "G_0 has order 9 and 15 edges, N(3) = {6, 8}, and 6 and 8 are adjacent",
           len(G) == 9 and sum(map(len, G.values())) == 30 and G[3] == {6, 8} and 8 in G[6])
     check("prop:G0", "{1, 2, 3, 5} is a zero forcing set and Z(G_0) = 4",
           len(color(G, set(), {1, 2, 3, 5}, "standard")) == 9 and number(G, rule="standard") == 4)
-    check("prop:G0", "the loop configuration with loops at 3, 4, 5, 7 has zero forcing number 4", number(G, {3, 4, 5, 7}) == 4)
-    three_vertices(G)
+    check("prop:G0", "each of the 32 loop configurations with loops at 3, 4, 5, 7 has zero forcing number 4",
+          all(number(G, {3, 4, 5, 7} | more) == 4 for more in loop_sets((1, 2, 6, 8, 9))))
     check("prop:G0", "Zh(G_0) = 4, over all 512 loop sets", max(number(G, L) for L in loop_sets(G)) == 4)
 
     with68 = {v: G[v] - {3} for v in G if v != 3}

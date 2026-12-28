@@ -33,7 +33,7 @@ Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Z
 
     python3 generic.py HEhbtjk 4
 
-`check_searches.py` confirms the zero forcing numbers of G_0 in the paper by exhaustive search, and it checks the steps of the proof that no three vertices color G_0. It uses the labels v_1, ..., v_n of the paper and only the Python standard library, and it shares no code with the other programs. The run takes about a second.
+`check_searches.py` confirms the zero forcing numbers of G_0 in the paper by exhaustive search. The proof of Proposition `prop:G0` cites it for the fact that no three vertices color G_0 when v_3, v_4, v_5 and v_7 are looped. It uses the labels v_1, ..., v_n of the paper and only the Python standard library, and it shares no code with the other programs. The run takes about a second.
 
     python3 check_searches.py
 
@@ -76,7 +76,7 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 
 | Statement in schur.tex | Command | Output |
 |---|---|---|
-| Z(G_0) = Zh(G_0) = 4, and the loop configuration with loops at v_3, v_4, v_5, v_7 has zero forcing number 4 (`prop:G0`) | `python3 check_searches.py` | 11 lines that start with `ok` |
+| Z(G_0) = Zh(G_0) = 4, and each loop configuration with loops at v_3, v_4, v_5, v_7 and possibly at other vertices has zero forcing number 4 (`prop:G0`) | `python3 check_searches.py` | 8 lines that start with `ok` |
 | the sets {v_1, v_2, v_4} and {v_1, v_4, v_6} for A / a_33 (`ex:G0`) | the same run | |
 | the loop configuration of G_0 with every vertex looped has zero forcing number 4, and Zh_oc(G_0) = 4 (`sec:oddcycles`) | the same run | |
 | Zh_S(G_0) = 3 (`prop:G0`, `sec:oddcycles`) | `echo HCQebjK \| ./zh` | `HCQebjK 3` |
@@ -93,7 +93,7 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 | the comparison with `thm:Q`(a) to (c) at the end of `sec:census` | `cd census; python3 compare.py` | 5 lines that start with `ok` |
 | the matroid bound for the 580 graphs at the end of `sec:census` | `cd census; python3 matroids.py check` | 1 line that starts with `ok` |
 
-Except for `prop:Q`, `thm:Q`, `prop:Qprime` and Section `sec:census`, the paper proves all of these statements by hand, so the programs are a second check. The one computation that it quotes there is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation, and so do parts of the proofs of `prop:Q`, `thm:Q` and `prop:Qprime` and the statements about Q after `thm:Q`.
+Except for the bound Zh(G_0) >= 4 in `prop:G0`, `prop:Q`, `thm:Q`, `prop:Qprime` and Section `sec:census`, the paper proves all of these statements by hand, so the programs are a second check. It also quotes the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation, and so do parts of the proofs of `prop:Q`, `thm:Q` and `prop:Qprime` and the statements about Q after `thm:Q`.
 
 The C programs give some of these values too. `echo HCQebjK | OC=1 enhanced-zf/hyb 0 nocut` prints `HCQebjK 9 4 4 0 0` (Zh and Zh_oc of G_0 are both 4), and `echo HEhbtjk | ./sch 1 nocut` prints `HEhbtjk 9 5 5 0 0` (Zh and Zh_S of F are both 5).
 
