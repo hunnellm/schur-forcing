@@ -22,3 +22,18 @@ For `prop:Q` it goes through all 2,048 loop sets. For the four loop sets that ne
     echo 'JCOf?wytVw? 5' | ./methods 2
 
 The first run prints `JCOf?wytVw? 5 1 0,1,2,3,4,5,6,7,8,9,10`, so one elimination settles every loop set except the one in which every vertex is looped. The second prints `JCOf?wytVw? 5 >=1 0,1,2,3,4,5,6,7,8,9,10`, so (a), (b) and (c) together do not settle that loop set.
+
+## The matroid bound
+
+`matroid.py` checks the statement after `thm:Q` that the matroid bound of Deaett (American Mathematical Monthly 127, 2020) gives M(Q) <= 5. For each of the four loop sets in the proof of `prop:Q` it asks a SAT solver for a matroid of rank 5 on the vertices of Q in which the zero set of every row is a flat. There is none. The question is asked in two ways that share no code. As a control, the program finds a matroid of rank 2 for K_{3,3,3} and checks it, so the bound is only 7 there. It needs `python-sat`, prints 3 lines that start with `ok` and takes about 10 seconds.
+
+    python3 matroid.py
+
+## The Gröbner basis test
+
+`census/groebner.py` does the test of `cor:tritest`(a) for Q. The output has `"unit": true`, so no complex symmetric matrix with graph Q has nullity 6. It needs Singular and takes about a second.
+
+    cd ../census
+    echo 'JCOf?wytVw?' > /tmp/Q.txt
+    python3 groebner.py SINGULAR /tmp/Q.txt /tmp/Q.jsonl
+    cat /tmp/Q.jsonl

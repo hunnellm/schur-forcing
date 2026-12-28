@@ -6,7 +6,7 @@ Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Z
 
 - Python 3 with `networkx`, `sympy` and `python-sat` (`python3 -m pip install networkx sympy python-sat`)
 - a C compiler
-- Singular, for the Gröbner basis scripts in `F/` (`pip install passagemath-singular`, or `apt install singular` on Ubuntu)
+- Singular, for the Gröbner basis scripts in `F/` and `census/groebner.py` (`pip install passagemath-singular`, or `apt install singular` on Ubuntu)
 - nauty, only for `enhanced-zf/schf.c` and `enhanced-zf/hybf.c` (`apt install nauty libnauty-dev` on Ubuntu)
 
 ## Programs
@@ -39,7 +39,7 @@ Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Z
 
 The folder `F` holds the checks for the graph F of order 9 in Proposition `prop:F`. It has its own README.
 
-The folder `Q` holds the check for the graph Q of order 11 in Section `sec:beyond`, with matrices for the 66 graphs in `thm:Q`(d). It has its own README.
+The folder `Q` holds the checks for the graph Q of order 11 in Section `sec:beyond`, with matrices for the 66 graphs in `thm:Q`(d) and a program for the matroid bound. It has its own README.
 
 The folder `census` holds the programs and data for Section `sec:census`, on the 580 connected graphs of order at most 10 with M < Zh. It has its own README.
 
@@ -86,11 +86,13 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 | Zh_oc(K_{3,3,3}) = 6 (`sec:oddcycles`) | `echo 'HFzf~z{' \| OC=1 enhanced-zf/hyb 0 nocut` | `HFzf~z{ 9 7 6 0 0` |
 | the proof of `prop:F`, and no complex matrix with graph F has rank 4 by `cor:tritest`(a) | `cd F; python3 check_F.py SINGULAR` | 17 lines that start with `ok`, then the running time |
 | `lem:Qloops`, `prop:Q` and `thm:Q` | `cd Q; python3 check_Q.py` | 15 lines that start with `ok` |
+| the matroid bound gives M(Q) <= 5 (after `thm:Q`) | `cd Q; python3 matroid.py` | 3 lines that start with `ok` |
+| the test in `cor:tritest`(a) gives M(Q) <= 5 (after `thm:Q`) | `census/groebner.py`, see `Q/README.md` | `"unit": true` |
 | Zh_S(Q) = 5 (`prop:Q`) | `echo 'JCOf?wytVw?' \| ./zh` | `JCOf?wytVw? 5` |
 | `thm:realcomplexsmall`, `thm:threeclasses` and the counts after them (`sec:census`) | `cd census; python3 check.py` | 12 lines that start with `ok` |
 | the comparison with `thm:Q`(a) to (c) at the end of `sec:census` | `cd census; python3 compare.py` | 5 lines that start with `ok` |
 
-Except for `prop:Q`, `thm:Q` and Section `sec:census`, the paper proves all of these statements by hand (for E_1 it uses a cited result that Zh < Z), so the programs are a second check. The one computation that it quotes there is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation, and so do parts of the proofs of `prop:Q` and `thm:Q`.
+Except for `prop:Q`, `thm:Q` and Section `sec:census`, the paper proves all of these statements by hand (for E_1 it uses a cited result that Zh < Z), so the programs are a second check. The one computation that it quotes there is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation, and so do parts of the proofs of `prop:Q` and `thm:Q` and the statements about Q after `thm:Q`.
 
 The C programs give some of these values too. `echo HCQebjK | OC=1 enhanced-zf/hyb 0 nocut` prints `HCQebjK 9 4 4 0 0` (Zh and Zh_oc of G_0 are both 4), and `echo HEhbtjk | ./sch 1 nocut` prints `HEhbtjk 9 5 5 0 0` (Zh and Zh_S of F are both 5).
 
