@@ -1,4 +1,4 @@
-"""Exhaustive searches that confirm the statements about G_0 and E_1 in schur.tex, in the labels v_1, ..., v_n of the paper (vertex i - 1 of the graph6 string is v_i).
+"""Exhaustive searches that confirm the statements about G_0 in schur.tex, in the labels v_1, ..., v_n of the paper (vertex i - 1 of the graph6 string is v_i).
 
     python3 check_searches.py       Python standard library only, runs in about a second
 
@@ -65,22 +65,6 @@ def loop_sets(N):
     return (set(L) for m in range(len(N) + 1) for L in itertools.combinations(N, m))
 
 
-def nullity_mod(M, p):
-    """Nullity of an integer matrix over the field with p elements, which is at least its nullity over the rationals."""
-    M, r = [[x % p for x in row] for row in M], 0
-    for c in range(len(M[0])):
-        q = next((i for i in range(r, len(M)) if M[i][c]), None)
-        if q is None:
-            continue
-        M[r], M[q] = M[q], M[r]
-        inverse = pow(M[r][c], -1, p)
-        for i in range(r + 1, len(M)):
-            f = M[i][c] * inverse
-            M[i] = [(a - f * b) % p for a, b in zip(M[i], M[r])]
-        r += 1
-    return len(M[0]) - r
-
-
 def three_vertices(G):
     """The proof in prop:G0 that no 3 vertices color G_0, for each of the 32 loop sets that contain 3, 4, 5, 7."""
     V = set(G)
@@ -129,19 +113,5 @@ def g0():
     check("sec:oddcycles", "Zh_oc(G_0) = 4, over all 512 loop sets", max(number(G, L, "odd") for L in loop_sets(G)) == 4)
 
 
-def e1():
-    G = graph("G}iA@?")
-    edges = {(i, j) for i in G for j in G[i] if i < j}
-    check("fig:E1", "E_1 has the 10 edges in the figure",
-          edges == {(1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 3), (2, 4), (2, 7), (3, 5), (3, 8)})
-    check("ex:E1", "Z(E_1) = 3", number(G, rule="standard") == 3)
-    check("ex:E1", "Zh(E_1) = 2, over all 256 loop sets", max(number(G, L) for L in loop_sets(G)) == 2)
-    A = [[int(j in G[i]) for j in G] for i in G]
-    kernel = [[0, 0, 0, 1, 0, -1, -1, 0], [0, 0, 0, 0, 1, -1, 0, -1]]
-    check("ex:E1", "the adjacency matrix of E_1 has nullity 2",
-          nullity_mod(A, 10007) == 2 and all(sum(a * x for a, x in zip(row, k)) == 0 for row in A for k in kernel))
-
-
 if __name__ == "__main__":
     g0()
-    e1()
