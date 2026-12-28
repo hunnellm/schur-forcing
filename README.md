@@ -92,6 +92,7 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 | Zh_S(Q) = 5 (`prop:Q`) | `echo 'JCOf?wytVw?' \| ./zh` | `JCOf?wytVw? 5` |
 | `thm:realcomplexsmall`, `thm:threeclasses` and the counts after them (`sec:census`) | `cd census; python3 check.py` | 12 lines that start with `ok` |
 | the comparison with `thm:Q`(a) to (c) at the end of `sec:census` | `cd census; python3 compare.py` | 5 lines that start with `ok` |
+| the matroid bound for the 580 graphs at the end of `sec:census` | `cd census; python3 matroids.py check` | 1 line that starts with `ok` |
 
 Except for `prop:Q`, `thm:Q`, `prop:Qprime` and Section `sec:census`, the paper proves all of these statements by hand (for E_1 it uses a cited result that Zh < Z), so the programs are a second check. The one computation that it quotes there is the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation, and so do parts of the proofs of `prop:Q`, `thm:Q` and `prop:Qprime` and the statements about Q after `thm:Q`.
 

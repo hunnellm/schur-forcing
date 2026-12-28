@@ -39,9 +39,8 @@ def colors(rows, B):
     return len(blue) == len(rows)
 
 
-def by_independent_sets(rows, r):
-    """clauses for a matroid of rank r in which the zero set of every row is a flat, and the variables of the sets of size r"""
-    n = len(rows)
+def axioms(n, r):
+    """clauses for the independent sets of a matroid of rank r on n elements, and the variables of the sets of size at most r"""
     var = {frozenset(S): 0 for k in range(r + 1) for S in combinations(range(n), k)}
     for i, S in enumerate(var):
         var[S] = i + 1
@@ -52,15 +51,26 @@ def by_independent_sets(rows, r):
             for a in I:
                 for b, c in combinations(set(range(n)) - I, 2):
                     clauses.append([-x, -var[I - {a} | {b, c}], var[I | {b}], var[I | {c}]])
+    return clauses, var
+
+
+def zero_set_is_flat(n, r, var, row):
+    """clauses that say that the complement F of row is a flat: if I is a basis of F, then I + e is independent for every e in row"""
+    F, clauses = set(range(n)) - row, []
+    for I, x in var.items():
+        if I <= F and row:
+            if len(I) == r:
+                clauses.append([-x])
+            else:
+                clauses += [[-x] + [var[I | {f}] for f in F - I] + [var[I | {e}]] for e in row]
+    return clauses
+
+
+def by_independent_sets(rows, r):
+    n = len(rows)
+    clauses, var = axioms(n, r)
     for row in rows:
-        F = set(range(n)) - row
-        for I, x in var.items():
-            if I <= F and row:
-                # if I is a basis of F, then I + e is independent for every e outside F
-                if len(I) == r:
-                    clauses.append([-x])
-                else:
-                    clauses += [[-x] + [var[I | {f}] for f in F - I] + [var[I | {e}]] for e in row]
+        clauses += zero_set_is_flat(n, r, var, row)
     return clauses, {S: x for S, x in var.items() if len(S) == r}
 
 

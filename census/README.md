@@ -10,6 +10,12 @@ Programs and data for Section `sec:census` of `schur.tex`. Among the connected g
 
     python3 compare.py
 
+`matroids.py` applies the matroid bound of Deaett to the 580 graphs. The bound is explained in `../Q/matroid.py`. It gives M for the 488 graphs in class (a) of `thm:threeclasses` and for none of the others. The first command checks this in `matroids.jsonl`, and the other two make the file again in about a minute.
+
+    python3 matroids.py check
+    awk '{print $1, $3}' graphs.txt > zh.txt
+    python3 matroids.py zh.txt matroids.jsonl
+
 `methods.c` can also be used by itself. It reads lines with a graph6 string and a number d, and it says how many loop sets are left for which the methods do not show that the nullity is at most d. The comment at the top of the file explains the two modes and the output. With a list of looped vertices as a second argument it looks only at that loop set. It works up to order 17, and `Q/check_Qprime.py` uses it for the graph Q'.
 
 ## Data
@@ -19,6 +25,7 @@ Programs and data for Section `sec:census` of `schur.tex`. Among the connected g
 - `groebner.jsonl`: the test of `cor:tritest`(a). `unit` is true if 1 is in the ideal, so that no complex symmetric matrix with the graph has nullity Z. This holds for every graph except `ICzvbp}xo`, the graph in `fig:realcomplex`.
 - `depth.jsonl`: the least depth at which Schur forcing gives M, or null if this is not 1 or 2.
 - `oddcycle.txt`: the output of `enhanced-zf/hyb.c`. The fourth column is Zh_oc.
+- `matroids.jsonl`: the output of `matroids.py`. `loops` is null if the matroid bound shows that M < Zh, and otherwise it is a loop set for which the bound fails.
 - `everydepth.jsonl.gz`: for each of the other 82 graphs an admissible configuration of depth n - 1 with forcing number Zh. `L` is the loop set. Among the minors that are neither zero nor a monomial, `nu` lists the principal ones with status 1 and `pi` lists the others with status 0.
 
 ## Making the data again
