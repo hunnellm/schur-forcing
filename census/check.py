@@ -12,9 +12,9 @@ from groebner import graph
 from matrices import has_graph
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-FIVE = {"G_0": "HCQebjK", "J_1": "HCQeeXu", "J_2": "HCQeeZe", "K_{3,3,3}": "HFzf~z{", "F": "HEhbtjk"}
+FIVE = {"G_0": "HCQebjK", "J_1": "HCQebnK", "J_2": "HCQefNK", "K_{3,3,3}": "HFzf~z{", "F": "H{S{iSf"}
 E = ["G}iA@?", "GrcmR?", "GzcmR?", "GrsmR?", "GzkmR?", "GzsmR?", "Gz{mR?"]
-REAL_COMPLEX, J3 = "ICzvbp}xo", "I?qbdrSZ?"
+REAL_COMPLEX, J3 = "IBY|vNwv_", "I?qbdrSZ?"
 
 
 def check(text, ok):

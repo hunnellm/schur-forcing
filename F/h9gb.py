@@ -1,6 +1,6 @@
 # rank <= 4 over C for H_9 with a fixed loop set: Groebner basis over Q of the bordered 5x5 minors, all variables inverted
 import sys, subprocess, itertools, networkx as nx, time
-SING=sys.argv[1]; G=nx.from_graph6_bytes(b'HEhbtjk'); n=9
+SING=sys.argv[1]; G=nx.from_graph6_bytes(b'H{S{iSf'); n=9
 N=[set(G[v]) for v in range(n)]
 def forced(b,L):
     b=set(b)

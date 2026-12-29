@@ -1,6 +1,6 @@
 # Schur forcing code
 
-Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Zh_S^(k)(G), written for the computer checks in `schur.tex` (Overleaf project "Schur forcing"). Graphs are given in graph6 format, and vertex labels are the graph6 labels, numbered from 0, unless a program says otherwise.
+Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Zh_S^(k)(G), written for the computer checks in `schur.tex` (Overleaf project "Schur forcing"). Graphs are given in graph6 format, and vertex labels are the graph6 labels, numbered from 0, unless a program says otherwise. For the graphs in the paper, v_i is vertex i - 1 of the string.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Z
 `zh.c` (with `sf.h`) computes Zh_S(G), that is, depth 1. It reads one graph per line.
 
     gcc -O2 -o zh zh.c
-    echo HEhbtjk | ./zh
+    echo 'H{S{iSf' | ./zh
 
 `schur_check.py` computes Zh(G) and Zh_S(G) in plain Python. It shares no code with the C programs and is slower, so it is best used as a check.
 
@@ -31,7 +31,7 @@ Programs that compute the Schur forcing number Zh_S(G) and its depth-k version Z
 
 `generic.py` gives the forcing number of the generic configuration (every vertex looped, every minor that is not the zero polynomial nonzero) at depths 1 to kmax. It imports `deep.py`.
 
-    python3 generic.py HEhbtjk 4
+    python3 generic.py 'H{S{iSf' 4
 
 `check_searches.py` confirms the zero forcing numbers of G_0 in the paper by exhaustive search. The proof of Proposition `prop:G0` cites it for the fact that no three vertices color G_0 when v_3, v_4, v_5 and v_7 are looped. It uses the labels v_1, ..., v_n of the paper and only the Python standard library, and it shares no code with the other programs. The run takes about a second.
 
@@ -95,7 +95,7 @@ Both differences can only raise the value, so at depth k >= 2 these programs giv
 
 Except for the bound Zh(G_0) >= 4 in `prop:G0`, `prop:Q`, `thm:Q`, `prop:Qprime` and Section `sec:census`, the paper proves all of these statements by hand, so the programs are a second check. It also quotes the Gröbner basis for F in `check_F.py`, which gives another proof that no complex matrix with graph F has rank 4. The results in Section `sec:census` depend on computation, and so do parts of the proofs of `prop:Q`, `thm:Q` and `prop:Qprime` and the statements about Q after `thm:Q`.
 
-The C programs give some of these values too. `echo HCQebjK | OC=1 enhanced-zf/hyb 0 nocut` prints `HCQebjK 9 4 4 0 0` (Zh and Zh_oc of G_0 are both 4), and `echo HEhbtjk | ./sch 1 nocut` prints `HEhbtjk 9 5 5 0 0` (Zh and Zh_S of F are both 5).
+The C programs give some of these values too. `echo HCQebjK | OC=1 enhanced-zf/hyb 0 nocut` prints `HCQebjK 9 4 4 0 0` (Zh and Zh_oc of G_0 are both 4), and `echo 'H{S{iSf' | ./sch 1 nocut` prints `H{S{iSf 9 5 5 0 0` (Zh and Zh_S of F are both 5).
 
 Earlier versions of the paper had an example with the graph E_1 of order 8, which is still in the table of values below. They used exhaustive searches for G_0 and E_1, and more computation for F, namely the 65 loop configurations with zero forcing number 5 and an admissible depth-8 configuration found with a SAT solver. The programs for F are still in the folder `F`, but the paper no longer refers to them. Earlier versions also used a graph of order 10 as G_0, with graph6 string `ICpelwG?G`. The graph G_0 of the paper is now `HCQebjK`.
 
@@ -104,7 +104,7 @@ Earlier versions of the paper had an example with the graph E_1 of order 8, whic
 | graph | graph6 | Zh | depth 1 | depth 2 |
 |---|---|---|---|---|
 | K_{3,3,3} | `HFzf~z{` | 7 | 7 | 6 |
-| F | `HEhbtjk` | 5 | 5 | 5 |
+| F | `H{S{iSf` | 5 | 5 | 5 |
 | G_0 | `HCQebjK` | 4 | 3 | |
 | Q | `JCOf?wytVw?` | 6 | 5 | |
 | Q' | `PCOf?wytVw?I?S@D_aoIN@Pw` | 10 | | 8 |

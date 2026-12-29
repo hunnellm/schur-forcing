@@ -1,7 +1,7 @@
 {"g": "HCQebjK", "Z": 4, "unit": true, "tries": 1, "seconds": 0.05, "B": [3, 4, 5, 8]}
-{"g": "HCQeeZe", "Z": 4, "unit": true, "tries": 1, "seconds": 0.01, "B": [0, 1, 2, 5]}
-{"g": "HCQeeXu", "Z": 4, "unit": true, "tries": 1, "seconds": 0.01, "B": [2, 3, 7, 8]}
-{"g": "HEhbtjk", "Z": 5, "unit": true, "tries": 1, "seconds": 0.03, "B": [0, 1, 5, 6, 8]}
+{"g": "HCQefNK", "Z": 4, "unit": true, "tries": 1, "seconds": 0.69, "B": [1, 2, 5, 8]}
+{"g": "HCQebnK", "Z": 4, "unit": true, "tries": 1, "seconds": 0.01, "B": [2, 6, 7, 8]}
+{"g": "H{S{iSf", "Z": 5, "unit": true, "tries": 1, "seconds": 0.04, "B": [2, 3, 5, 7, 8]}
 {"g": "HFzf~z{", "Z": 7, "unit": true, "tries": 1, "seconds": 0.01, "B": [0, 1, 2, 4, 5, 6, 7]}
 {"g": "I?`adJBv?", "Z": 4, "unit": true, "tries": 1, "seconds": 0.01, "B": [1, 2, 3, 9]}
 {"g": "ICQbcvKjO", "Z": 5, "unit": true, "tries": 1, "seconds": 0.01, "B": [0, 1, 3, 7, 9]}
@@ -421,7 +421,7 @@
 {"g": "ICOedJgX_", "Z": 4, "unit": true, "tries": 1, "seconds": 0.01, "B": [0, 1, 4, 6]}
 {"g": "ICOebNWhW", "Z": 5, "unit": true, "tries": 1, "seconds": 0.01, "B": [0, 3, 4, 5, 8]}
 {"g": "I?qdUhkYo", "Z": 5, "unit": true, "tries": 1, "seconds": 0.01, "B": [0, 1, 2, 3, 5]}
-{"g": "ICzvbp}xo", "Z": 7, "unit": false, "tries": 1, "seconds": 0.03, "B": [0, 2, 3, 4, 5, 6, 7]}
+{"g": "IBY|vNwv_", "Z": 7, "unit": false, "tries": 1, "seconds": 0.01, "B": [0, 1, 2, 3, 5, 8, 9]}
 {"g": "I?`adIRj_", "Z": 4, "unit": true, "tries": 1, "seconds": 0.01, "B": [0, 2, 7, 9]}
 {"g": "ICOcfbKhW", "Z": 4, "unit": true, "tries": 1, "seconds": 0.01, "B": [3, 5, 6, 9]}
 {"g": "IEhbtjkso", "Z": 6, "unit": true, "tries": 1, "seconds": 0.04, "B": [0, 1, 3, 4, 7, 8]}

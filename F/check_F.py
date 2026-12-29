@@ -87,16 +87,9 @@ def closure(B, supports):
 
 
 def graph_and_matrix():
-    n, E6 = graph6_edges("HEhbtjk")
-    adj6 = {v: {b if a == v else a for a, b in E6 if v in (a, b)} for v in range(n)}
-
-    def extend(f):
-        if len(f) == 9:
-            return True
-        v = len(f) + 1
-        return any(extend({**f, v: x}) for x in range(n) if x not in f.values() and len(adj6[x]) == len(N[v])
-                   and all((w in N[v]) == (f[w] in adj6[x]) for w in f))
-    check("F is isomorphic to graph6 HEhbtjk and has 19 edges", extend({}) and len(EDGES) == 19)
+    n, E6 = graph6_edges("H{S{iSf")
+    check("F is graph6 H{S{iSf, where v_i is vertex i - 1, and has 19 edges",
+          n == 9 and len(EDGES) == 19 and {(min(a, b) + 1, max(a, b) + 1) for a, b in E6} == set(EDGES))
     check("the matrix in the proof is symmetric and has graph F",
           all(MATRIX[i - 1][j - 1] == MATRIX[j - 1][i - 1] and (MATRIX[i - 1][j - 1] != 0) == (j in N[i])
               for i in V for j in V if i != j))

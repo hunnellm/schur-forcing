@@ -1,7 +1,7 @@
 # admissible depth-k configuration of H_9 with no forcing set of size 4 (k = 8 covers every depth)
 import sys, json, itertools, time, networkx as nx
 from pysat.solvers import Cadical153
-G=nx.from_graph6_bytes(b'HEhbtjk'); n=9; N=[set(G[v]) for v in range(n)]
+G=nx.from_graph6_bytes(b'H{S{iSf'); n=9; N=[set(G[v]) for v in range(n)]
 def minor(R,C,L):
     "det A[R,C] as {monomial: coefficient}; a monomial is a sorted tuple of variables"
     polys={0:{():1}}
@@ -65,6 +65,6 @@ def solve(L,k,verbose=True):
     M=set(x for x in S.get_model() if x>0)
     return {str(k):int(v in M) for k,v in lit.items()},info,rows,loop,M
 if __name__=='__main__':
-    for L in [(),(0,2,6,8),(0,1,2,6,7,8),tuple(range(9))]:
+    for L in [(),(0,4,5,6),(0,2,4,5,6,7),tuple(range(9))]:
         t=time.time(); r=solve(L,int(sys.argv[1])); print('  total',round(time.time()-t,1),flush=True)
         if r: json.dump({'L':list(L),'k':int(sys.argv[1]),'status':r[0]},open('h9cfg_%s_%s.json'%(sys.argv[1],''.join(map(str,L)) or 'none'),'w'))

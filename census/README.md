@@ -20,9 +20,9 @@ Programs and data for Section `sec:census` of `schur.tex`. Among the connected g
 
 ## Data
 
-- `graphs.txt`: graph6 string, Z, Zh, M and the method that settled M in the census.
+- `graphs.txt`: graph6 string, Z, Zh, M and the method that settled M in the census. The strings are those of minrank-census, except for four graphs in the paper, where v_i is vertex i - 1 of the string. These are F (`H{S{iSf`, in minrank-census `HEhbtjk`), J_1 (`HCQebnK`, `HCQeeXu`), J_2 (`HCQefNK`, `HCQeeZe`) and the graph in `fig:realcomplex` (`IBY|vNwv_`, `ICzvbp}xo`).
 - `matrices.jsonl`: for each graph an integer matrix V and signs D such that V^T D V has the graph and nullity M. The rows of `V` in the file are the columns of the matrix V in the paper.
-- `groebner.jsonl`: the test of `cor:tritest`(a). `unit` is true if 1 is in the ideal, so that no complex symmetric matrix with the graph has nullity Z. This holds for every graph except `ICzvbp}xo`, the graph in `fig:realcomplex`.
+- `groebner.jsonl`: the test of `cor:tritest`(a). `unit` is true if 1 is in the ideal, so that no complex symmetric matrix with the graph has nullity Z. This holds for every graph except `IBY|vNwv_`, the graph in `fig:realcomplex`.
 - `depth.jsonl`: the least depth at which Schur forcing gives M, or null if this is not 1 or 2.
 - `oddcycle.txt`: the output of `enhanced-zf/hyb.c`. The fourth column is Zh_oc.
 - `matroids.jsonl`: the output of `matroids.py`. `loops` is null if the matroid bound shows that M < Zh, and otherwise it is a loop set for which the bound fails.

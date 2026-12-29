@@ -1,7 +1,7 @@
 HCQebjK 4 4 3 formula
-HCQeeZe 4 4 3 formula
-HCQeeXu 4 4 3 formula
-HEhbtjk 5 5 4 grobner
+HCQefNK 4 4 3 formula
+HCQebnK 4 4 3 formula
+H{S{iSf 5 5 4 grobner
 HFzf~z{ 7 7 6 cover
 I?`adJBv? 4 4 3 formula
 ICQbcvKjO 5 5 4 gram
@@ -421,7 +421,7 @@ I?`DErEXo 4 4 3 formula
 ICOedJgX_ 4 4 3 formula
 ICOebNWhW 5 5 4 formula
 I?qdUhkYo 5 5 4 formula
-ICzvbp}xo 7 7 6 grobner
+IBY|vNwv_ 7 7 6 grobner
 I?`adIRj_ 4 4 3 formula
 ICOcfbKhW 4 4 3 formula
 IEhbtjkso 6 6 5 gram

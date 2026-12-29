@@ -1,7 +1,7 @@
 {"g": "HCQebjK", "Zh": 4, "loops": null, "tried": 32}
-{"g": "HCQeeZe", "Zh": 4, "loops": null, "tried": 64}
-{"g": "HCQeeXu", "Zh": 4, "loops": null, "tried": 64}
-{"g": "HEhbtjk", "Zh": 5, "loops": [], "tried": 1}
+{"g": "HCQefNK", "Zh": 4, "loops": null, "tried": 64}
+{"g": "HCQebnK", "Zh": 4, "loops": null, "tried": 64}
+{"g": "H{S{iSf", "Zh": 5, "loops": [], "tried": 1}
 {"g": "HFzf~z{", "Zh": 7, "loops": [], "tried": 1}
 {"g": "I?`adJBv?", "Zh": 4, "loops": null, "tried": 128}
 {"g": "ICQbcvKjO", "Zh": 5, "loops": null, "tried": 94}
@@ -421,7 +421,7 @@
 {"g": "ICOedJgX_", "Zh": 4, "loops": null, "tried": 192}
 {"g": "ICOebNWhW", "Zh": 5, "loops": null, "tried": 64}
 {"g": "I?qdUhkYo", "Zh": 5, "loops": [3, 7], "tried": 1}
-{"g": "ICzvbp}xo", "Zh": 7, "loops": [0, 3, 4, 7, 8, 9], "tried": 1}
+{"g": "IBY|vNwv_", "Zh": 7, "loops": [0, 1, 2, 7, 8, 9], "tried": 1}
 {"g": "I?`adIRj_", "Zh": 4, "loops": null, "tried": 64}
 {"g": "ICOcfbKhW", "Zh": 4, "loops": null, "tried": 16}
 {"g": "IEhbtjkso", "Zh": 6, "loops": [0, 2, 3, 5, 9], "tried": 1}
