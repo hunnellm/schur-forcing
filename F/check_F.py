@@ -96,17 +96,23 @@ def graph_and_matrix():
     check("its rank is 5, so its nullity is 4", rank(MATRIX) == 5)
 
 
-def rank_five():
-    """The zero pattern used to show that no symmetric matrix with graph F has rank at most 4.
+def null_vectors():
+    """The two null vectors used to show that no symmetric matrix with graph F has nullity at least 5.
 
-    where[c] lists the rows of the dependence that can be nonzero in column c. Column 5 also has the diagonal entry a_55."""
-    def where(rows, c):
-        return {r for r in rows if r == c or r in N[c]}
-    first, second = {5, 6, 8, 9}, {4, 5, 7, 8}
-    check("rows 5, 6, 8, 9 are zero in column 1, and columns 2, 4, 3, 5 involve rows 58, 56, 69, 568",
-          [where(first, c) for c in (1, 2, 4, 3, 5)] == [set(), {5, 8}, {5, 6}, {6, 9}, {5, 6, 8}])
-    check("rows 4, 5, 7, 8 are zero in column 3, and columns 1, 2, 9, 5, 6 involve rows 47, 58, 78, 458, 457",
-          [where(second, c) for c in (3, 1, 2, 9, 5, 6)] == [set(), {4, 7}, {5, 8}, {7, 8}, {4, 5, 8}, {4, 5, 7}])
+    unknowns(D, u) lists the entries that can be nonzero in row u of Ax = 0 when x is zero on D. The diagonal entry counts too."""
+    def unknowns(D, u):
+        return (N[u] | {u}) - D
+    D = {2, 5, 7, 8}
+    first = unknowns(D, 8) == {9} and [unknowns(D | {9}, u) for u in (2, 9, 5, 3)] == [{1, 3}, {3, 6}, {4, 6}, {1, 3, 6}]
+    check("x = 0 on 2, 5, 7, 8: row 8 gives x_9 = 0, and rows 2, 9, 5, 3 involve x_i for i in 13, 36, 46, 136", first)
+    D = {2, 4, 5, 6}
+    second = unknowns(D, 5) == {8} and [unknowns(D | {8}, u) for u in (2, 4, 8, 3, 6)] == [{1, 3}, {1, 7}, {7, 9}, {1, 3, 9}, {3, 7, 9}]
+    for a36, a39, a67, a69, y7 in itertools.product((-2, 1, 3), repeat=5):
+        x6 = Fraction(-a39, a69)                        # row 9 of Ax = 0 with x_3 = 1
+        y9 = a36 * x6 / a39                             # row 3 of Ax = 0 minus row 3 of Ay = 0
+        second = second and x6 * (a36 + a67 * y7 + a69 * y9) == a67 * x6 * y7
+    check("y = 0 on 2, 4, 5, 6: row 5 gives y_8 = 0, rows 2, 4, 8, 3, 6 involve y_i for i in 13, 17, 79, 139, 379, "
+          "and row 6 times x_6 is a_67 x_6 y_7", second)
 
 
 def configuration():
@@ -175,7 +181,7 @@ def triangle_test(singular, edges):
 
 if __name__ == "__main__":
     graph_and_matrix()
-    rank_five()
+    null_vectors()
     configuration()
     if len(sys.argv) > 1:
         start = time.time()
