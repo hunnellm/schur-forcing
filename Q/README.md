@@ -1,4 +1,4 @@
-# Checks for the graphs Q and Q' in schur.tex
+# Checks for the graphs Q, Q' and Q'_m in schur.tex
 
 Q is the graph `JCOf?wytVw?` of order 11 in Section `sec:beyond` of `schur.tex`. It has M = Zh_S = 5 and Zh = Z = 6, and none of the other bounds listed in `thm:Q` gives M <= 5. In the paper v_i is vertex i - 1 of the graph6 string.
 
@@ -50,3 +50,14 @@ Q' is the graph `PCOf?wytVw?I?S@D_aoIN@Pw` of order 17 in `prop:Qprime`. It is b
 - The values Z(Q') = Zh(Q') = 10 are checked by brute force.
 - Zh_S^(2)(Q') = 8 comes from `../deep.py`, which needs `networkx` and `python-sat`.
 - For the methods in `thm:Q`(a) to (c) it runs `../census/methods.c` on the loop set {v_1, ..., v_11}, with q = 4 in (b).
+
+## The family Q'_m
+
+For m >= 1, Q'_m is the graph in `prop:family`. It consists of m copies of Q', and v_1, v_4, v_11 of each copy except the last are the vertices v_12, v_14, v_16 of the next copy. It has order 14m + 3.
+
+`check_family.py` checks what the proof of `prop:family` takes from a computation, and its matrices for small m. It prints 8 lines that start with `ok` and takes a few seconds. It needs `networkx` and `python-sat`.
+
+    python3 check_family.py
+
+- The SAT computation is about Q' alone. It shows that in every admissible depth-2 configuration of Q' the vertices v_12, v_14, v_16 and five others color every vertex, without a force from z through U for which v_1, v_4 or v_11 is in U + z. Two controls fail, as they should.
+- For m <= 4 the matrices for M(Q'_m) >= 5m + 3 and for the matroid bound are checked with exact arithmetic. For m <= 2 this is also done for every Q'_m - v.
